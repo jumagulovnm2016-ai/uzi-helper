@@ -506,6 +506,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
     <div class="note">Срок — Hadlock 1984; ПМП — Hadlock 1985 (по доступным параметрам); перцентиль ПМП — Hadlock 1991 (Radiology 181:129), интерполяция между неделями, 10–40 нед. Перцентиль считается только от установленного срока, не от срока по фетометрии. Перцентили БПР, ОГ, ОЖ, ДБ — INTERGROWTH-21st (Papageorghiou 2014, 14–40 нед.); ПИ артерии пуповины — INTERGROWTH-21st (Drukker 2020, 24–40 нед.). ЗРП — консенсус Delphi (Gordijn 2016, ISUOG 2020); стадия — Figueras &amp; Gratacós 2014 (Fetal Diagn Ther 36:86). Перцентили ПИ СМА и ЦПО — FMF (Ciobanu 2019, UOG 53:465, табл. 2; 20+0–41+6 нед.), ЦПО = ПИ СМА / ПИ АП. ПСС СМА — Mari 2000 (NEJM 342:9): медиана = e^(2,31 + 0,04643 × срок), анемия: ≥ 1,29 МоМ лёгкая, ≥ 1,50 средняя, ≥ 1,55 тяжёлая. Средний ПИ маточных артерий — Cavoretto 2023 (UOG 61:474, табл. 3; 10–39 нед.). ПИВ венозного протока — Kessler 2006 (UOG 28:890; таблица Helse Bergen, 21–39 нед.).</div>
   </div>
   <div class="card">
+    <h3>Окружность головы: Z-оценка и динамика</h3>
+    <div class="sub">Срок и ОГ, мм — от раннего визита к последнему</div>
+    <div class="row" style="grid-template-columns:1.1fr .9fr 1.3fr"><input id="hc1W" inputmode="numeric" placeholder="нед."><input id="hc1D" inputmode="numeric" placeholder="дн."><input id="hc1" inputmode="decimal" placeholder="ОГ, визит 1"></div>
+    <div class="row" style="grid-template-columns:1.1fr .9fr 1.3fr"><input id="hc2W" inputmode="numeric" placeholder="нед."><input id="hc2D" inputmode="numeric" placeholder="дн."><input id="hc2" inputmode="decimal" placeholder="ОГ, визит 2"></div>
+    <div class="row" style="grid-template-columns:1.1fr .9fr 1.3fr"><input id="hc3W" inputmode="numeric" placeholder="нед."><input id="hc3D" inputmode="numeric" placeholder="дн."><input id="hc3" inputmode="decimal" placeholder="ОГ, визит 3"></div>
+    <div class="res" id="hcRes">Введите срок и ОГ хотя бы для одного визита</div>
+    <div class="bar"><button class="btn sec" id="hcCopy">Копировать в протокол</button></div>
+    <div class="note">Z-оценка ОГ — INTERGROWTH-21st (Papageorghiou 2014), 14–40 нед.; оценивается последний визит. ОГ &lt; −2 SD — детальная нейросонография и контроль через 3–4 нед. (SMFM); ≤ −3 SD — микроцефалия (Chervenak 1984, SMFM); ≤ −5 SD — диагноз практически несомненен. Пороги −3 SD исходно выведены по таблицам Jeanty — по INTERGROWTH доля плодов за порогом может отличаться. Замедление роста головы (падение Z между визитами) может быть ранним признаком даже при ОГ в пределах нормы — оценивайте динамику.</div>
+  </div>
+  <div class="card">
     <h3>Околоплодные воды</h3>
     <div class="sub">ИАЖ — 4 квадранта, мм</div>
     <div class="row" style="grid-template-columns:repeat(4,1fr)"><input id="afiQ1" inputmode="decimal" placeholder="1"><input id="afiQ2" inputmode="decimal" placeholder="2"><input id="afiQ3" inputmode="decimal" placeholder="3"><input id="afiQ4" inputmode="decimal" placeholder="4"></div>
@@ -578,7 +588,7 @@ const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return i
 const RNG={tr1:[3,100],tr2:[2,60],tr3:[2,60],tl1:[3,100],tl2:[2,60],tl3:[2,60],p1:[10,150],p2:[10,150],p3:[10,150],psa:[0,500],
  b1:[10,250],b2:[10,250],b3:[10,250],r1:[3,200],r2:[3,200],r3:[3,200],o1:[5,250],o2:[5,250],o3:[5,250],e1:[1,400],e2:[1,400],e3:[1,400],
  tSize:[2,100],oSize:[5,400],bs1:[2,150],bs2:[2,150],bs3:[2,150],bNip:[0,250],bClock:[1,12],crl:[1,100],puW:[4,42],puD:[0,6],hW:[4,43],hD:[0,6],
- hBPD:[10,115],hUA:[0.2,3.5],hMCA:[0.3,4],hPSV:[5,150],hUtAPI:[0.2,4],hDVPI:[0.05,2],ob_ua:[0.2,3.5],ob_mca:[0.3,4],ob_hr:[50,240],ob_w:[12,43],ob_d:[0,6],ob_bpd:[10,115],ob_hc:[40,420],ob_ac:[40,450],ob_fl:[5,85],ob_sdp:[0,200],ob_afi:[0,500],ob_cx:[2,70],ob_pel:[0,60],ob2_ua:[0.2,3.5],ob2_mca:[0.3,4],ob2_hr:[50,240],ob2_bpd:[10,115],ob2_hc:[40,420],ob2_ac:[40,450],ob2_fl:[5,85],ob2_sdp:[0,200],ob2_pel:[0,60],ob_os:[0,200],ob_plt:[5,100],hHC:[40,420],hAC:[40,450],hFL:[5,85],kY:[0,18],kM:[0,11],kH:[40,210],kW:[1,200],kKr:[20,160],kKl:[20,160],kLiv:[40,220],kSpl:[20,200],kCbd:[0,15],kPel:[0,80],kTv:[0.1,50],
+ hBPD:[10,115],hc1:[40,420],hc2:[40,420],hc3:[40,420],hc1D:[0,6],hc2D:[0,6],hc3D:[0,6],hUA:[0.2,3.5],hMCA:[0.3,4],hPSV:[5,150],hUtAPI:[0.2,4],hDVPI:[0.05,2],ob_ua:[0.2,3.5],ob_mca:[0.3,4],ob_hr:[50,240],ob_w:[12,43],ob_d:[0,6],ob_bpd:[10,115],ob_hc:[40,420],ob_ac:[40,450],ob_fl:[5,85],ob_sdp:[0,200],ob_afi:[0,500],ob_cx:[2,70],ob_pel:[0,60],ob2_ua:[0.2,3.5],ob2_mca:[0.3,4],ob2_hr:[50,240],ob2_bpd:[10,115],ob2_hc:[40,420],ob2_ac:[40,450],ob2_fl:[5,85],ob2_sdp:[0,200],ob2_pel:[0,60],ob_os:[0,200],ob_plt:[5,100],hHC:[40,420],hAC:[40,450],hFL:[5,85],kY:[0,18],kM:[0,11],kH:[40,210],kW:[1,200],kKr:[20,160],kKl:[20,160],kLiv:[40,220],kSpl:[20,200],kCbd:[0,15],kPel:[0,80],kTv:[0.1,50],
  l_r:[60,250],l_l:[20,120],l_pv:[4,30],l_cbd:[1,30],kr_l:[30,200],kl_l:[30,200],kr_w:[15,120],kl_w:[15,120],kr_p:[3,40],kl_p:[3,40],
  t_r1:[10,100],t_r2:[3,60],t_r3:[3,60],t_l1:[10,100],t_l2:[3,60],t_l3:[3,60],t_is:[0,30],pr1:[10,150],pr2:[10,150],pr3:[10,150],
  afiQ1:[0,150],afiQ2:[0,150],afiQ3:[0,150],afiQ4:[0,150],sdp:[0,200],cxL:[2,70],cxW:[4,42],fPel:[0,60],fPelW:[14,42],lmpC:[20,60]};
@@ -880,6 +890,32 @@ function calcH(){
   hText=parts.join('\n');
   $('hRes').innerHTML=s;
 }
+// ===== Трекер ОГ: Z-оценка по INTERGROWTH-21st, пороги микроцефалии (Chervenak 1984; SMFM) =====
+let hcText='';
+function calcHC(){
+ const V=[1,2,3].map(n=>{const w=parseInt($('hc'+n+'W').value),d=parseInt($('hc'+n+'D').value)||0,hc=num('hc'+n);
+  if(!(w>=0)||!hc)return null;const g=w+d/7;if(g<14||g>40)return {n,w,d,hc,z:null};const [m,sd]=IGB['ОГ'](g);return {n,w,d,hc,z:(hc-m)/sd,m}}).filter(x=>x);
+ if(!V.length){$('hcRes').textContent='Введите срок и ОГ хотя бы для одного визита';hcText='';return}
+ V.sort((a,b)=>(a.w+a.d/7)-(b.w+b.d/7));
+ const zs=z=>(z>=0?'+':'−')+f(Math.abs(z),2);
+ let s=V.map(v=>`${v.w} нед. ${v.d} дн.: ОГ ${fm(v.hc)} мм — `+(v.z==null?'<span class="warn">срок вне 14–40 нед.</span>':`Z ${zs(v.z)} (${pcTxt(ncdf(v.z)*100)} перцентиль, медиана ${Math.round(v.m)} мм)`)).join('<br>');
+ const L=[...V].reverse().find(v=>v.z!=null);const parts=[];
+ if(L){const z=L.z;let cls,t;
+  if(z<=-5){cls='bad';t='ОГ ≤ −5 SD — микроцефалия, диагноз практически несомненен'}
+  else if(z<=-3){cls='bad';t='ОГ ≤ −3 SD — микроцефалия (критерий Chervenak/SMFM)'}
+  else if(z<-2){cls='warn';t='ОГ < −2 SD — показана детальная нейросонография, контроль через 3–4 нед.'}
+  else if(z>2){cls='warn';t='ОГ > +2 SD — выше нормы'}
+  else{cls='ok';t='ОГ в пределах ±2 SD'}
+  s+=`<br><br><span class="${cls}"><b>${t}</b></span> (визит ${L.w} нед. ${L.d} дн.)`;
+  parts.push(`ОГ ${fm(L.hc)} мм в ${L.w} нед. ${L.d} дн. — Z ${zs(z)} по INTERGROWTH-21st.`);
+  if(cls!=='ok')parts.push(t+'.');
+  const F=V.filter(v=>v.z!=null);
+  if(F.length>1){const a=F[0],dz=L.z-a.z,wk=(L.w+L.d/7)-(a.w+a.d/7);
+   s+=`<br>Динамика с ${a.w} нед. ${a.d} дн.: Z ${zs(a.z)} → ${zs(L.z)}, изменение <b>${zs(dz)}</b> за ${f(wk,1)} нед.`;
+   parts.push(`Динамика ОГ: Z ${zs(a.z)} → ${zs(L.z)} за ${f(wk,1)} нед.`)}}
+ hcText=parts.join(' ');
+ $('hcRes').innerHTML=s}
+$('hcCopy').onclick=async()=>{try{await navigator.clipboard.writeText(hcText)}catch(e){}const x=$('hcCopy');x.textContent='Скопировано ✓';setTimeout(()=>x.textContent='Копировать в протокол',1500)};
 $('hCopy').onclick=async()=>{try{await navigator.clipboard.writeText(hText)}catch(e){}const x=$('hCopy');x.textContent='Скопировано ✓';setTimeout(()=>x.textContent='Копировать в протокол',1500)};
 
 // нормы
@@ -1933,7 +1969,7 @@ function calcFPel(){
  btns.forEach(b=>b.onclick=()=>{cur=b.dataset.t;try{localStorage.setItem('uziTheme',cur)}catch(e){}apply(cur)});
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(cur==='system')apply('system')});
 })();
-function recalc(){calcAFI();calcCx();calcFPel();calcKid();calcThy();calcPr();calcB();calcO();calcE();calcT();calcCRL();calcLMP();calcPU();calcIVF();calcH()}
+function recalc(){calcAFI();calcCx();calcFPel();calcKid();calcThy();calcPr();calcB();calcO();calcE();calcT();calcCRL();calcLMP();calcPU();calcIVF();calcH();calcHC()}
 document.addEventListener('input',e=>{if(e.target.id==='nSearch')renderNorms();else if(e.target.tagName!=='TEXTAREA')recalc()});
 document.addEventListener('change',e=>{if(e.target.tagName!=='TEXTAREA')recalc()});
 $('crlDate').value=$('lmpDate').value=$('puNow').value=$('ivfNow').value=toInput(today());
