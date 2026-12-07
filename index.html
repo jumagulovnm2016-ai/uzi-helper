@@ -470,18 +470,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
       <div class="row2" style="margin-top:8px"><div><label for="hUA">ПИ артерии пуповины</label><input id="hUA" inputmode="decimal" placeholder="напр. 1,05"></div><div><label for="hMCA">ПИ СМА</label><input id="hMCA" inputmode="decimal" placeholder="напр. 1,80"></div></div>
       <label for="hPSV" style="margin-top:8px">ПСС СМА, см/с (при подозрении на анемию)</label>
       <input id="hPSV" inputmode="decimal" placeholder="напр. 45">
+      <div class="row2" style="margin-top:8px"><div><label for="hUtAPI">Средний ПИ маточных артерий</label><input id="hUtAPI" inputmode="decimal" placeholder="напр. 0,85"></div><div><label for="hDVPI">ПИВ венозного протока</label><input id="hDVPI" inputmode="decimal" placeholder="напр. 0,55"></div></div>
       <label class="chk"><input type="checkbox" id="hAEDF"> Нулевой или реверсный диастолический кровоток в артерии пуповины</label>
       <label class="chk"><input type="checkbox" id="hREDF"> — кровоток именно реверсный</label>
       <label class="chk"><input type="checkbox" id="hCPR5"> ЦПО &lt; 5-го перцентиля — только если перцентиль ЦПО не рассчитан (нет ПИ СМА или срок вне 20+0–41+6 нед.)</label>
-      <label class="chk"><input type="checkbox" id="hUtA"> Средний ПИ маточных артерий &gt; 95-го перцентиля</label>
-      <label class="chk"><input type="checkbox" id="hDV"> ПИ венозного протока &gt; 95-го перцентиля</label>
+      <label class="chk"><input type="checkbox" id="hUtA"> Средний ПИ маточных артерий &gt; 95-го перцентиля — только если перцентиль не рассчитан (нет значения или срок вне 10–39 нед.)</label>
+      <label class="chk"><input type="checkbox" id="hDV"> ПИВ венозного протока &gt; 95-го перцентиля — только если перцентиль не рассчитан (нет значения или срок вне 21–39 нед.)</label>
       <label class="chk"><input type="checkbox" id="hAoI"> Реверсный диастолический кровоток в перешейке аорты</label>
       <label class="chk"><input type="checkbox" id="hDVa"> Реверсная a-волна в венозном протоке</label>
       <label class="chk"><input type="checkbox" id="hCross"> Снижение перцентиля ОЖ/ПМП более чем на 2 квартиля (по прежним УЗИ)</label>
     </details>
     <div class="res" id="hRes">Введите размеры</div>
     <div class="bar"><button class="btn sec" id="hCopy">Копировать в протокол</button></div>
-    <div class="note">Срок — Hadlock 1984; ПМП — Hadlock 1985 (по доступным параметрам); перцентиль ПМП — Hadlock 1991 (Radiology 181:129), интерполяция между неделями, 10–40 нед. Перцентиль считается только от установленного срока, не от срока по фетометрии. Перцентили БПР, ОГ, ОЖ, ДБ — INTERGROWTH-21st (Papageorghiou 2014, 14–40 нед.); ПИ артерии пуповины — INTERGROWTH-21st (Drukker 2020, 24–40 нед.). ЗРП — консенсус Delphi (Gordijn 2016, ISUOG 2020); стадия — Figueras &amp; Gratacós 2014 (Fetal Diagn Ther 36:86). Перцентили ПИ СМА и ЦПО — FMF (Ciobanu 2019, UOG 53:465, табл. 2; 20+0–41+6 нед.), ЦПО = ПИ СМА / ПИ АП. ПСС СМА — Mari 2000 (NEJM 342:9): медиана = e^(2,31 + 0,04643 × срок), анемия: ≥ 1,29 МоМ лёгкая, ≥ 1,50 средняя, ≥ 1,55 тяжёлая. Перцентили маточных артерий и венозного протока не рассчитываются — отметьте их по своей таблице или по аппарату.</div>
+    <div class="note">Срок — Hadlock 1984; ПМП — Hadlock 1985 (по доступным параметрам); перцентиль ПМП — Hadlock 1991 (Radiology 181:129), интерполяция между неделями, 10–40 нед. Перцентиль считается только от установленного срока, не от срока по фетометрии. Перцентили БПР, ОГ, ОЖ, ДБ — INTERGROWTH-21st (Papageorghiou 2014, 14–40 нед.); ПИ артерии пуповины — INTERGROWTH-21st (Drukker 2020, 24–40 нед.). ЗРП — консенсус Delphi (Gordijn 2016, ISUOG 2020); стадия — Figueras &amp; Gratacós 2014 (Fetal Diagn Ther 36:86). Перцентили ПИ СМА и ЦПО — FMF (Ciobanu 2019, UOG 53:465, табл. 2; 20+0–41+6 нед.), ЦПО = ПИ СМА / ПИ АП. ПСС СМА — Mari 2000 (NEJM 342:9): медиана = e^(2,31 + 0,04643 × срок), анемия: ≥ 1,29 МоМ лёгкая, ≥ 1,50 средняя, ≥ 1,55 тяжёлая. Средний ПИ маточных артерий — Cavoretto 2023 (UOG 61:474, табл. 3; 10–39 нед.). ПИВ венозного протока — Kessler 2006 (UOG 28:890; таблица Helse Bergen, 21–39 нед.).</div>
   </div>
   <div class="card">
     <h3>Околоплодные воды</h3>
@@ -556,7 +557,7 @@ const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return i
 const RNG={tr1:[3,100],tr2:[2,60],tr3:[2,60],tl1:[3,100],tl2:[2,60],tl3:[2,60],p1:[10,150],p2:[10,150],p3:[10,150],psa:[0,500],
  b1:[10,250],b2:[10,250],b3:[10,250],r1:[3,200],r2:[3,200],r3:[3,200],o1:[5,250],o2:[5,250],o3:[5,250],e1:[1,400],e2:[1,400],e3:[1,400],
  tSize:[2,100],oSize:[5,400],bs1:[2,150],bs2:[2,150],bs3:[2,150],bNip:[0,250],bClock:[1,12],crl:[1,100],puW:[4,42],puD:[0,6],hW:[4,43],hD:[0,6],
- hBPD:[10,115],hUA:[0.2,3.5],hMCA:[0.3,4],hPSV:[5,150],ob_ua:[0.2,3.5],ob_mca:[0.3,4],ob_hr:[50,240],ob_w:[12,43],ob_d:[0,6],ob_bpd:[10,115],ob_hc:[40,420],ob_ac:[40,450],ob_fl:[5,85],ob_sdp:[0,200],ob_afi:[0,500],ob_cx:[2,70],ob_pel:[0,60],ob2_ua:[0.2,3.5],ob2_mca:[0.3,4],ob2_hr:[50,240],ob2_bpd:[10,115],ob2_hc:[40,420],ob2_ac:[40,450],ob2_fl:[5,85],ob2_sdp:[0,200],ob2_pel:[0,60],ob_os:[0,200],ob_plt:[5,100],hHC:[40,420],hAC:[40,450],hFL:[5,85],kY:[0,18],kM:[0,11],kH:[40,210],kW:[1,200],kKr:[20,160],kKl:[20,160],kLiv:[40,220],kSpl:[20,200],kCbd:[0,15],kPel:[0,80],kTv:[0.1,50],
+ hBPD:[10,115],hUA:[0.2,3.5],hMCA:[0.3,4],hPSV:[5,150],hUtAPI:[0.2,4],hDVPI:[0.05,2],ob_ua:[0.2,3.5],ob_mca:[0.3,4],ob_hr:[50,240],ob_w:[12,43],ob_d:[0,6],ob_bpd:[10,115],ob_hc:[40,420],ob_ac:[40,450],ob_fl:[5,85],ob_sdp:[0,200],ob_afi:[0,500],ob_cx:[2,70],ob_pel:[0,60],ob2_ua:[0.2,3.5],ob2_mca:[0.3,4],ob2_hr:[50,240],ob2_bpd:[10,115],ob2_hc:[40,420],ob2_ac:[40,450],ob2_fl:[5,85],ob2_sdp:[0,200],ob2_pel:[0,60],ob_os:[0,200],ob_plt:[5,100],hHC:[40,420],hAC:[40,450],hFL:[5,85],kY:[0,18],kM:[0,11],kH:[40,210],kW:[1,200],kKr:[20,160],kKl:[20,160],kLiv:[40,220],kSpl:[20,200],kCbd:[0,15],kPel:[0,80],kTv:[0.1,50],
  l_r:[60,250],l_l:[20,120],l_pv:[4,30],l_cbd:[1,30],kr_l:[30,200],kl_l:[30,200],kr_w:[15,120],kl_w:[15,120],kr_p:[3,40],kl_p:[3,40],
  t_r1:[10,100],t_r2:[3,60],t_r3:[3,60],t_l1:[10,100],t_l2:[3,60],t_l3:[3,60],t_is:[0,30],pr1:[10,150],pr2:[10,150],pr3:[10,150],
  afiQ1:[0,150],afiQ2:[0,150],afiQ3:[0,150],afiQ4:[0,150],sdp:[0,200],cxL:[2,70],cxW:[4,42],fPel:[0,60],fPelW:[14,42],lmpC:[20,60]};
@@ -748,15 +749,32 @@ function fmfCent(k,v,g){ // k: 0 — ПИ АП, 1 — ПИ СМА, 2 — ЦПО
  const x=g-3/7,a=Math.max(20,Math.min(Math.floor(x),40)),t=x-a,L=(r,j)=>Math.log10(FMFD[r-20][k*3+j]),I=j=>L(a,j)+(L(a+1,j)-L(a,j))*t;
  const m=I(1),sd=(I(2)-I(0))/(2*1.644854),z=(Math.log10(v)-m)/sd;
  return {c:ncdf(z)*100,z,mom:v/10**m,p5:10**(m-1.644854*sd),p50:10**m,p95:10**(m+1.644854*sd)}}
+// ===== Средний ПИ маточных артерий — Cavoretto 2023 (UOG 61:474, CC BY), табл. 3: 3/5/10/25/50/75/90/95/97-й перцентили, 10+0 … 39+0 нед. (срок = дни/7) =====
+// Распределение асимметричное, поэтому перцентиль считается интерполяцией между табличными перцентилями (в шкале z), без модели.
+// Примечание: 95-й перцентиль на 17 нед. (2,06) напечатан так в статье, хотя выбивается из кривой (соседние 2,13 и 1,89).
+const UTAD=[[1.24,1.32,1.45,1.70,2.07,2.53,3.02,3.38,3.65],[1.11,1.19,1.31,1.55,1.89,2.32,2.78,3.12,3.38],[1.00,1.07,1.19,1.41,1.73,2.13,2.57,2.88,3.12],[.91,.98,1.08,1.29,1.59,1.97,2.38,2.67,2.89],[.82,.88,.98,1.17,1.45,1.79,2.17,2.44,2.64],[.75,.81,.90,1.08,1.33,1.65,2.00,2.25,2.44],[.71,.77,.85,1.02,1.27,1.57,1.89,2.13,2.31],[.68,.73,.80,.96,1.19,1.48,1.78,2.06,2.17],[.64,.69,.77,.91,1.13,1.39,1.68,1.89,2.05],[.62,.66,.73,.87,1.07,1.33,1.60,1.80,1.95],[.60,.64,.71,.84,1.03,1.27,1.53,1.72,1.87],[.58,.62,.69,.82,1.00,1.23,1.48,1.66,1.79],[.57,.60,.67,.79,.96,1.18,1.42,1.59,1.72],[.55,.59,.65,.77,.93,1.14,1.37,1.53,1.66],[.54,.57,.63,.74,.90,1.10,1.32,1.48,1.60],[.53,.56,.62,.73,.88,1.07,1.28,1.43,1.54],[.52,.55,.61,.71,.86,1.05,1.25,1.39,1.50],[.51,.54,.60,.70,.84,1.02,1.21,1.35,1.46],[.50,.53,.59,.68,.82,.99,1.18,1.32,1.42],[.50,.53,.58,.67,.80,.97,1.15,1.29,1.39],[.49,.52,.56,.66,.79,.95,1.13,1.25,1.35],[.48,.51,.56,.64,.77,.93,1.10,1.23,1.32],[.48,.50,.55,.63,.76,.91,1.08,1.20,1.29],[.47,.50,.54,.62,.74,.89,1.06,1.17,1.26],[.46,.49,.53,.61,.73,.88,1.04,1.15,1.24],[.46,.48,.52,.60,.72,.86,1.02,1.13,1.21],[.45,.47,.52,.59,.70,.85,1.00,1.11,1.19],[.44,.47,.51,.58,.69,.83,.98,1.09,1.17],[.44,.46,.50,.57,.68,.82,.96,1.07,1.15],[.43,.45,.49,.56,.67,.80,.94,1.05,1.13]];
+const utTxt=c=>c<0?'< 3':c>100?'> 97':String(Math.round(c)),UTAP=[3,5,10,25,50,75,90,95,97],zOf=p=>{let lo=-8,hi=8;for(let i=0;i<60;i++){const m=(lo+hi)/2;ncdf(m)*100<p?lo=m:hi=m}return (lo+hi)/2},UTAZ=UTAP.map(zOf);
+function utaCent(v,g){if(!v||g==null||g<10||g>39)return null;
+ const a=Math.min(Math.floor(g),38),t=g-a,q=UTAD[a-10].map((x,i)=>Math.exp(Math.log(x)+(Math.log(UTAD[a-9][i])-Math.log(x))*t));
+ let c;const e=1e-9;if(v<q[0]-e)c=-1;else if(v>q[8]+e)c=101;else if(v>=q[8])c=97;else{for(let i=0;i<8;i++)if(v<=q[i+1]){const z=UTAZ[i]+(UTAZ[i+1]-UTAZ[i])*(Math.log(v)-Math.log(q[i]))/(Math.log(q[i+1])-Math.log(q[i]));c=ncdf(z)*100;break}}
+ return {c,p5:q[1],p50:q[4],p95:q[7]}}
+// ===== ПИВ венозного протока — Kessler 2006 (UOG 28:890), продольные нормативы; таблица Helse Bergen «Doppler referansetabeller ductus venosus» v3.02, табл. 4: 5/50/95-й перцентили, 21–39 нед.; распределение близко к нормальному =====
+const DVD=[[.32,.57,.83],[.32,.57,.83],[.32,.57,.83],[.32,.57,.83],[.32,.57,.83],[.31,.57,.82],[.31,.56,.82],[.31,.56,.81],[.30,.55,.81],[.29,.54,.80],[.28,.53,.79],[.28,.53,.78],[.27,.52,.77],[.26,.51,.76],[.25,.50,.75],[.24,.49,.74],[.23,.48,.73],[.22,.46,.72],[.21,.45,.71]];
+function dvCent(v,g){if(v==null||g==null||g<21||g>39)return null;
+ const a=Math.min(Math.floor(g),38),t=g-a,I=j=>DVD[a-21][j]+(DVD[a-20][j]-DVD[a-21][j])*t,m=I(1),sd=(I(2)-I(0))/(2*1.644854);
+ return {c:ncdf((v-m)/sd)*100,p5:I(0),p50:m,p95:I(2)}}
 // ПСС СМА — Mari 2000 (NEJM 342:9): медиана = e^(2,31 + 0,04643 × срок, нед.)
 function psvMoM(v,g){if(!v||g==null||g<18||g>40)return null;const md=Math.exp(2.31+0.04643*g),m=v/md;
  return {md,m,band:m>=1.55?['тяжёлой','bad']:m>=1.5?['средней','bad']:m>=1.29?['лёгкой','warn']:null}}
 
 const gaWD=w=>{const t=Math.round(w*7);return `${Math.floor(t/7)} нед. ${t%7} дн.`};
+// флажки «> 95-го» — из расчёта, если он возможен, иначе из ручного флажка
+const utaHi=est=>{const r=num('hUtAPI')&&est!=null?utaCent(num('hUtAPI'),est):null;return r?r.c>95:$('hUtA').checked};
+const dvHi=est=>{const r=num('hDVPI')&&est!=null?dvCent(num('hDVPI'),est):null;return r?r.c>95:$('hDV').checked};
 // ЗРП по Delphi (Gordijn 2016): ранняя < 32 нед., поздняя ≥ 32 нед.
 function delphiTxt(est,efw3,efw10,efw90){
  const b=num('hAC')?num('hAC')/10:null,ac=b?igCent('ОЖ',b*10,est):null,ac3=ac!=null&&ac<3,ac10=ac!=null&&ac<10;
- const uaV=num('hUA'),u=uaV?uaCent(uaV,est):null,uaHi=!!(u&&u.c>95),aedf=$('hAEDF').checked||$('hREDF').checked,uta=$('hUtA').checked,cross=$('hCross').checked,mcV=num('hMCA'),cp=uaV&&mcV?fmfCent(2,mcV/uaV,est):null,cpr5=cp?cp.c<5:$('hCPR5').checked;
+ const uaV=num('hUA'),u=uaV?uaCent(uaV,est):null,uaHi=!!(u&&u.c>95),aedf=$('hAEDF').checked||$('hREDF').checked,uta=utaHi(est),cross=$('hCross').checked,mcV=num('hMCA'),cp=uaV&&mcV?fmfCent(2,mcV/uaV,est):null,cpr5=cp?cp.c<5:$('hCPR5').checked;
  const lt3=efw3||ac3,lt10=efw10||ac10,src=[efw3||efw10?'ПМП':'',ac3||ac10?'ОЖ':''].filter(x=>x).join('/');
  if(est<32){
   if(lt3)return `<br><span class="bad">Ранняя ЗРП (Delphi): ${src} < 3-го перцентиля — изолированный критерий</span>`;
@@ -776,8 +794,8 @@ function delphiTxt(est,efw3,efw10,efw90){
 function fgStage(est,lt3,lt10){
  if(!lt10)return '';
  const ua=num('hUA'),mc=num('hMCA'),u=ua?uaCent(ua,est):null,m=mc?fmfCent(1,mc,est):null,cp=ua&&mc?fmfCent(2,mc/ua,est):null;
- const cpr5=cp?cp.c<5:$('hCPR5').checked,uaHi=!!(u&&u.c>95),mca5=!!(m&&m.c<5),uta=$('hUtA').checked;
- const redf=$('hREDF').checked,aedf=$('hAEDF').checked||redf,aoi=$('hAoI').checked,dv=$('hDV').checked,dva=$('hDVa').checked;
+ const cpr5=cp?cp.c<5:$('hCPR5').checked,uaHi=!!(u&&u.c>95),mca5=!!(m&&m.c<5),uta=utaHi(est);
+ const redf=$('hREDF').checked,aedf=$('hAEDF').checked||redf,aoi=$('hAoI').checked,dv=dvHi(est),dva=$('hDVa').checked;
  const c1=[lt3?'ПМП < 3-го перцентиля':'',cpr5?'ЦПО < 5-го':'',uaHi?'ПИ АП > 95-го':'',mca5?'ПИ СМА < 5-го':'',uta?'ПИ маточных артерий > 95-го':''].filter(x=>x);
  const st=dva?4:(redf||dv)?3:(aedf||aoi)?2:c1.length?1:0;
  if(!st)return '<br><span class="note" style="margin:0">Стадия ЗРП по Figueras–Gratacós не присваивается: ПМП 3–10-й перцентиль без изменений допплерометрии (МГВ).</span>';
@@ -787,7 +805,7 @@ let hText='';
 function calcH(){
   const mm=id=>{const v=num(id);return v?v/10:null};
   const b=mm('hBPD'),h=mm('hHC'),a=mm('hAC'),fl=mm('hFL');
-  if(outR(['hBPD','hHC','hAC','hFL','hW','hD','hUA','hMCA','hPSV'])){$('hRes').innerHTML='<span class="bad">Есть значения вне допустимого диапазона — исправьте отмеченные поля. Расчёт не выполнен.</span>';hText='';return}
+  if(outR(['hBPD','hHC','hAC','hFL','hW','hD','hUA','hMCA','hPSV','hUtAPI','hDVPI'])){$('hRes').innerHTML='<span class="bad">Есть значения вне допустимого диапазона — исправьте отмеченные поля. Расчёт не выполнен.</span>';hText='';return}
   if(!b&&!h&&!a&&!fl){$('hRes').textContent='Введите размеры';hText='';return}
   const {one,comb}=hadlockGA(b,h,a,fl);
   let s='<b>Срок по фетометрии:</b><br>'+Object.entries(one).filter(([k,v])=>v).map(([k,v])=>`${k}: ${gaWD(v)}`).join('; ');
@@ -817,8 +835,8 @@ function calcH(){
    if(ig.length){s+=`<br><br><b>Перцентили биометрии</b> (INTERGROWTH-21st, на ${w} нед. ${dd} дн.): ${ig.join(' · ')}`;
     const ac=a?igCent('ОЖ',a*10,est):null;if(ac!=null){parts.push(`ОЖ ${fm(a*10)} мм — ${pcTxt(ac)} перцентиль (INTERGROWTH-21st).`);
      if(ac<3)s+='<br><span class="bad">ОЖ < 3-го перцентиля</span>';else if(ac<10)s+='<br><span class="warn">ОЖ < 10-го перцентиля</span>'}}}
-  const ua=num('hUA'),mca=num('hMCA'),psv=num('hPSV');
-  if(ua||mca||psv){s+='<br><br><b>Допплерометрия</b>';
+  const ua=num('hUA'),mca=num('hMCA'),psv=num('hPSV'),utp=num('hUtAPI'),dvp=num('hDVPI');
+  if(ua||mca||psv||utp||dvp){s+='<br><br><b>Допплерометрия</b>';
    if(ua){const u=est!=null?uaCent(ua,est):null;
     s+=`<br>ПИ артерии пуповины ${f(ua,2)}`+(u?` — ${pcTxt(u.c)} перцентиль (норма 5–95-й: ${f(u.p5,2)}–${f(u.p95,2)})`+(u.c>95?' — <span class="bad">&gt; 95-го</span>':''):est==null?' — <span class="warn">укажите срок</span>':' — перцентиль доступен для 24–40 нед.');
     parts.push(`ПИ артерии пуповины ${f(ua,2)}${u?` (${pcTxt(u.c)} перцентиль, INTERGROWTH-21st)`:''}.`)}
@@ -831,7 +849,13 @@ function calcH(){
     parts.push(`ЦПО ${f(cpr,2)}${c?` (${pcTxt(c.c)} перцентиль, FMF)`:''}.`)}
    if(psv){const r=est!=null?psvMoM(psv,est):null;
     s+=`<br>ПСС СМА ${f(psv,1)} см/с`+(r?` — <b>${f(r.m,2)} МоМ</b> (медиана ${f(r.md,1)} см/с)`+(r.band?` — <span class="${r.band[1]}">соответствует ${r.band[0]} анемии</span>`:' — норма (&lt; 1,29 МоМ)'):est==null?nog:' — МоМ по Mari доступен для 18–40 нед.');
-    parts.push(`ПСС СМА ${f(psv,1)} см/с${r?` (${f(r.m,2)} МоМ, Mari 2000)`:''}.`)}}
+    parts.push(`ПСС СМА ${f(psv,1)} см/с${r?` (${f(r.m,2)} МоМ, Mari 2000)`:''}.`)}
+   if(utp){const r=est!=null?utaCent(utp,est):null;
+    s+=`<br>Средний ПИ маточных артерий ${f(utp,2)}`+(r?` — ${utTxt(r.c)} перцентиль (норма 5–95-й: ${f(r.p5,2)}–${f(r.p95,2)})`+(r.c>95?' — <span class="bad">&gt; 95-го</span>':''):est==null?nog:' — перцентиль доступен для 10–39 нед.');
+    parts.push(`Средний ПИ маточных артерий ${f(utp,2)}${r?` (${utTxt(r.c)} перцентиль, Cavoretto 2023)`:''}.`)}
+   if(dvp){const r=est!=null?dvCent(dvp,est):null;
+    s+=`<br>ПИВ венозного протока ${f(dvp,2)}`+(r?` — ${pcTxt(r.c)} перцентиль (норма 5–95-й: ${f(r.p5,2)}–${f(r.p95,2)})`+(r.c>95?' — <span class="bad">&gt; 95-го</span>':''):est==null?nog:' — перцентиль доступен для 21–39 нед.');
+    parts.push(`ПИВ венозного протока ${f(dvp,2)}${r?` (${pcTxt(r.c)} перцентиль, Kessler 2006)`:''}.`)}}
   hText=parts.join('\n');
   $('hRes').innerHTML=s;
 }
