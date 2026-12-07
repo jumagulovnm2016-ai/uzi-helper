@@ -324,6 +324,27 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
     </table></div>
     <div class="note">ACR O-RADS US Risk Stratification and Management System v2022. Тактика может быть изменена с учётом клиники.</div>
   </div>
+  <div class="card">
+    <h3>IOTA Simple Rules</h3>
+    <div class="sub">B-признаки (доброкачественность)</div>
+    <label class="chk"><input type="checkbox" class="iota" id="iB1" data-k="B1"> <b>B1</b> — Однокамерная киста</label>
+    <label class="chk"><input type="checkbox" class="iota" id="iB2" data-k="B2"> <b>B2</b> — Солидный компонент, наибольший размер которого &lt; 7 мм</label>
+    <label class="chk"><input type="checkbox" class="iota" id="iB3" data-k="B3"> <b>B3</b> — Акустические тени</label>
+    <label class="chk"><input type="checkbox" class="iota" id="iB4" data-k="B4"> <b>B4</b> — Многокамерное образование с гладкой стенкой, наибольший размер &lt; 100 мм</label>
+    <label class="chk"><input type="checkbox" class="iota" id="iB5" data-k="B5"> <b>B5</b> — Кровоток при ЦДК не определяется (цветовая шкала 1)</label>
+    <div class="sub" style="margin-top:10px">M-признаки (злокачественность)</div>
+    <label class="chk"><input type="checkbox" class="iota" id="iM1" data-k="M1"> <b>M1</b> — Солидное образование неправильной формы</label>
+    <label class="chk"><input type="checkbox" class="iota" id="iM2" data-k="M2"> <b>M2</b> — Асцит</label>
+    <label class="chk"><input type="checkbox" class="iota" id="iM3" data-k="M3"> <b>M3</b> — Не менее 4 папиллярных разрастаний</label>
+    <label class="chk"><input type="checkbox" class="iota" id="iM4" data-k="M4"> <b>M4</b> — Многокамерно-солидное образование неправильной формы, наибольший размер ≥ 100 мм</label>
+    <label class="chk"><input type="checkbox" class="iota" id="iM5" data-k="M5"> <b>M5</b> — Очень выраженный кровоток (цветовая шкала 4)</label>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" class="iota" id="iNone" data-k="none"> Ни один из 10 признаков не подходит</label>
+    <div class="res" id="iotaRes">Отметьте признаки образования</div>
+    <div class="sub" style="margin-top:12px">Фраза для протокола</div>
+    <textarea id="iotaTxt" style="min-height:90px;font-family:inherit;font-size:14px"></textarea>
+    <div class="bar"><button class="btn" id="iotaCopy">Копировать</button><button class="btn sec" id="iotaClr">Сбросить</button></div>
+    <div class="note">Timmerman D et al. Simple ultrasound-based rules for the diagnosis of ovarian cancer. UOG 2008;31:681. Только M-признаки — злокачественное; только B-признаки — доброкачественное; есть и B, и M или нет ни одного — правила неприменимы: экспертное УЗИ (по рекомендации авторов), также можно опираться на O-RADS. Для персистирующих образований придатков; термины — IOTA (Timmerman 2000).</div>
+  </div>
 </div>
 </section>
 
@@ -1669,10 +1690,27 @@ function calcOR(){
  }
  $('oTxt').value=tx.replace(/&lt;/g,'<');
 }
-$('orads').addEventListener('input',e=>{if(e.target.id!=='oTxt')calcOR()});
-$('orads').addEventListener('change',e=>{if(e.target.id!=='oTxt')calcOR()});
+$('orads').addEventListener('input',e=>{if(e.target.id!=='oTxt'&&e.target.id!=='iotaTxt')calcOR()});
+$('orads').addEventListener('change',e=>{if(e.target.id!=='oTxt'&&e.target.id!=='iotaTxt'&&!e.target.classList.contains('iota'))calcOR()});
 $('oCopy').onclick=async()=>{const t=$('oTxt');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}
  const b=$('oCopy');b.textContent='Скопировано ✓';setTimeout(()=>b.textContent='Копировать',1500)};
+
+// ===== IOTA Simple Rules (Timmerman 2008, UOG 31:681) =====
+function calcIOTA(){
+ const none=$('iNone').checked,on=[...document.querySelectorAll('.iota')].filter(x=>x.checked&&x.id!=='iNone').map(x=>x.dataset.k),b=on.filter(k=>k[0]==='B'),m=on.filter(k=>k[0]==='M');
+ let r,cls,t;
+ if(none&&on.length){$('iotaRes').innerHTML='<span class="warn">Снимите флажок «ни один не подходит» или отметки признаков</span>';$('iotaTxt').value='';return}
+ if(none){$('iotaRes').innerHTML='<span class="warn"><b>Неклассифицируемое: ни одно правило не применимо</b></span><br><span class="note" style="margin:0">Авторы рекомендуют экспертное УЗИ; дополнительно — O-RADS в этой вкладке.</span>';$('iotaTxt').value='По IOTA Simple Rules ни одно из правил не применимо — образование не классифицируется. Рекомендовано экспертное УЗИ.';return}
+ if(!on.length){$('iotaRes').textContent='Отметьте признаки образования';$('iotaTxt').value='';return}
+ if(m.length&&!b.length){r='Злокачественное (M-признаки при отсутствии B-признаков)';cls='bad';t=`По IOTA Simple Rules выявлены признаки ${m.join(', ')} при отсутствии B-признаков — образование классифицируется как злокачественное. Тактика — по O-RADS.`}
+ else if(b.length&&!m.length){r='Доброкачественное (B-признаки при отсутствии M-признаков)';cls='ok';t=`По IOTA Simple Rules выявлены признаки ${b.join(', ')} при отсутствии M-признаков — образование классифицируется как доброкачественное.`}
+ else{r='Неклассифицируемое: есть и B-, и M-признаки';cls='warn';t=`По IOTA Simple Rules выявлены B-признаки (${b.join(', ')}) и M-признаки (${m.join(', ')}) — образование не классифицируется. Рекомендовано экспертное УЗИ.`}
+ $('iotaRes').innerHTML=`<span class="${cls}"><b>${r}</b></span><br>B: ${b.join(', ')||'—'} · M: ${m.join(', ')||'—'}`+(cls==='warn'?'<br><span class="note" style="margin:0">Авторы рекомендуют экспертное УЗИ; дополнительно — O-RADS в этой вкладке.</span>':'');
+ $('iotaTxt').value=t}
+$('orads').addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('iota'))calcIOTA()});
+$('iotaCopy').onclick=async()=>{const t=$('iotaTxt');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}
+ const b=$('iotaCopy');b.textContent='Скопировано ✓';setTimeout(()=>b.textContent='Копировать',1500)};
+$('iotaClr').onclick=()=>{document.querySelectorAll('.iota').forEach(x=>x.checked=false);calcIOTA()};
 calcOR();
 
 // ===== BI-RADS (ACR BI-RADS Manual v2025) =====
