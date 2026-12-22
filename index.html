@@ -74,6 +74,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
 @media(max-width:859px){#gen.active~.jump,body:has(#gen.active) .jump{display:block}}
 .edited{font-size:12px;color:var(--warn);margin:4px 0;display:none}
 @media(min-width:860px){#gen .grid{grid-template-columns:1fr 1fr;align-items:start}#gen .outcard{position:sticky;top:60px}}
+.need{border-color:var(--warn)!important;box-shadow:0 0 0 1px var(--warn)}.btn:disabled{opacity:.45;cursor:default}
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 10px}nav button{padding:0 2px;min-height:40px;font-size:12px;border-radius:10px}.thm button{min-height:36px}
+#nTable{table-layout:fixed}#nTable th:first-child{width:29%}#nTable th:nth-child(2){width:33%}#nTable td:first-child{white-space:normal}#nTable th,#nTable td{padding:8px 6px 8px 0;overflow-wrap:break-word;hyphens:auto}}
+@media(max-width:380px){nav{gap:4px;padding:8px 6px}nav button{font-size:11.5px;padding:0;letter-spacing:-.01em}}
 @media(max-width:420px){.row{grid-template-columns:1fr 1fr 1fr;gap:5px}input{padding:7px 6px}}
 </style>
 </head>
@@ -213,17 +217,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
   <div class="card">
     <h3>ACR TI-RADS (2017)</h3>
     <div class="row2">
-      <div><label for="tLobe">Локализация</label><select id="tLobe"><option value="0">правая доля</option><option value="1">левая доля</option><option value="2">перешеек</option></select></div>
+      <div><label for="tLobe">Локализация</label><select id="tLobe"><option value="" selected>— выберите —</option><option value="0">правая доля</option><option value="1">левая доля</option><option value="2">перешеек</option></select></div>
       <div><label for="tSeg">Отдел</label><select id="tSeg"><option value="0">— не указан —</option><option value="1">верхняя треть</option><option value="2">средняя треть</option><option value="3">нижняя треть</option></select></div>
     </div>
     <label>Структура (composition)</label>
-    <select id="tComp"><option value="cy">Кистозный / почти полностью кистозный (0)</option><option value="sp">Губчатый (0)</option><option value="1">Смешанный кистозно-солидный (1)</option><option value="2" selected>Солидный / почти полностью солидный (2)</option></select>
+    <select id="tComp"><option value="" selected>— выберите —</option><option value="cy">Кистозный / почти полностью кистозный (0)</option><option value="sp">Губчатый (0)</option><option value="1">Смешанный кистозно-солидный (1)</option><option value="2">Солидный / почти полностью солидный (2)</option></select>
     <label style="margin-top:8px">Эхогенность</label>
-    <select id="tEcho"><option value="0">Анэхогенный (0)</option><option value="1">Гиперэхогенный (1)</option><option value="1">Изоэхогенный (1)</option><option value="2" selected>Гипоэхогенный (2)</option><option value="3">Выраженно гипоэхогенный (3)</option></select>
+    <select id="tEcho"><option value="" selected>— выберите —</option><option value="0">Анэхогенный (0)</option><option value="1">Гиперэхогенный (1)</option><option value="1">Изоэхогенный (1)</option><option value="2">Гипоэхогенный (2)</option><option value="3">Выраженно гипоэхогенный (3)</option></select>
     <label style="margin-top:8px">Форма (в поперечном сечении)</label>
-    <select id="tShape"><option value="0">Шире, чем выше (0)</option><option value="3">Выше, чем шире (3)</option></select>
+    <select id="tShape"><option value="" selected>— выберите —</option><option value="0">Шире, чем выше (0)</option><option value="3">Выше, чем шире (3)</option></select>
     <label style="margin-top:8px">Контур</label>
-    <select id="tMargin"><option value="0">Ровный (0)</option><option value="0">Нечёткий (0)</option><option value="2">Дольчатый (2)</option><option value="2">Неровный (2)</option><option value="3">Экстратиреоидное распространение (3)</option></select>
+    <select id="tMargin"><option value="" selected>— выберите —</option><option value="0">Ровный (0)</option><option value="0">Нечёткий (0)</option><option value="2">Дольчатый (2)</option><option value="2">Неровный (2)</option><option value="3">Экстратиреоидное распространение (3)</option></select>
     <div class="sub">Эхогенные включения (можно несколько)</div>
     <label class="chk"><input type="checkbox" class="tf" value="0" data-t="comet"> Крупные артефакты «хвост кометы» (0)</label>
     <label class="chk"><input type="checkbox" class="tf" value="1" data-t="macro"> Макрокальцинаты (1)</label>
@@ -243,7 +247,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
     <div class="res" id="tRes" style="font-size:15px"></div>
     <div class="sub" style="margin-top:12px">Фраза для протокола</div>
     <textarea id="tTxt" style="min-height:160px;font-family:inherit;font-size:14px"></textarea>
-    <div class="bar"><button class="btn" id="tCopy">Копировать</button></div>
+    <div class="bar"><button class="btn" id="tCopy">Копировать</button><button class="btn sec" id="tClr" type="button">Новая находка</button></div>
     <div class="tablewrap" style="margin-top:6px">
     <table>
       <tr><th>Категория</th><th>Баллы</th><th>ТАБ</th><th>Наблюдение</th></tr>
@@ -265,11 +269,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
   <div class="card">
     <h3>O-RADS US (ACR, v2022)</h3>
     <div class="row2">
-      <div><label for="oMeno">Статус</label><select id="oMeno"><option value="0">Пременопауза</option><option value="1">Постменопауза</option></select></div>
-      <div><label for="oSide">Сторона</label><select id="oSide"><option value="0">правый яичник</option><option value="1">левый яичник</option><option value="2">придатки справа</option><option value="3">придатки слева</option></select></div>
+      <div><label for="oMeno">Статус</label><select id="oMeno"><option value="" selected>— выберите —</option><option value="0">Пременопауза</option><option value="1">Постменопауза</option></select></div>
+      <div><label for="oSide">Сторона</label><select id="oSide"><option value="" selected>— выберите —</option><option value="0">правый яичник</option><option value="1">левый яичник</option><option value="2">придатки справа</option><option value="3">придатки слева</option></select></div>
     </div>
     <label for="oType">Тип образования</label>
-    <select id="oType">
+    <select id="oType"><option value="" selected>— выберите —</option>
       <optgroup label="Норма">
         <option value="0">Нормальный яичник / фолликул / жёлтое тело</option>
       </optgroup>
@@ -300,11 +304,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
     </select>
     <div class="gg" style="margin-top:8px">
       <div id="oF_size"><label for="oSize">Макс. размер, мм</label><input id="oSize" inputmode="decimal" placeholder="напр. 45"></div>
-      <div id="oF_cs"><label for="oCS">Цветовая шкала (CS)</label><select id="oCS"><option value="1">CS1 — нет кровотока</option><option value="2">CS2 — минимальный</option><option value="3">CS3 — умеренный</option><option value="4">CS4 — выраженный</option></select></div>
-      <div id="oF_wall"><label for="oWall">Внутренняя стенка / перегородки</label><select id="oWall"><option value="0">гладкие</option><option value="1">неровные (&lt; 3 мм)</option></select></div>
-      <div id="oF_pp"><label for="oPP">Солидный компонент</label><select id="oPP"><option value="0">1–3 папиллярных разрастания</option><option value="2">солидный компонент (не папиллярный)</option><option value="1">≥ 4 папиллярных разрастаний</option></select></div>
-      <div id="oF_cont"><label for="oCont">Наружный контур</label><select id="oCont"><option value="0">ровный</option><option value="1">неровный</option></select></div>
-      <div id="oF_sh"><label for="oSh">Акустическая тень</label><select id="oSh"><option value="0">нет</option><option value="1">есть</option></select></div>
+      <div id="oF_cs"><label for="oCS">Цветовая шкала (CS)</label><select id="oCS"><option value="" selected>— выберите —</option><option value="1">CS1 — нет кровотока</option><option value="2">CS2 — минимальный</option><option value="3">CS3 — умеренный</option><option value="4">CS4 — выраженный</option></select></div>
+      <div id="oF_wall"><label for="oWall">Внутренняя стенка / перегородки</label><select id="oWall"><option value="" selected>— выберите —</option><option value="0">гладкие</option><option value="1">неровные (&lt; 3 мм)</option></select></div>
+      <div id="oF_pp"><label for="oPP">Солидный компонент</label><select id="oPP"><option value="" selected>— выберите —</option><option value="0">1–3 папиллярных разрастания</option><option value="2">солидный компонент (не папиллярный)</option><option value="1">≥ 4 папиллярных разрастаний</option></select></div>
+      <div id="oF_cont"><label for="oCont">Наружный контур</label><select id="oCont"><option value="" selected>— выберите —</option><option value="0">ровный</option><option value="1">неровный</option></select></div>
+      <div id="oF_sh"><label for="oSh">Акустическая тень</label><select id="oSh"><option value="" selected>— выберите —</option><option value="0">нет</option><option value="1">есть</option></select></div>
     </div>
     <div class="note">Постменопауза — аменорея ≥ 1 года (при неясности или после гистерэктомии — возраст &gt; 50 лет). Оценка по наибольшему размеру, каждое образование отдельно. Не применяется при ВЗОМТ, внематочной беременности и перекруте.</div>
   </div>
@@ -313,7 +317,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
     <div class="res" id="oRes2" style="font-size:15px"></div>
     <div class="sub" style="margin-top:12px">Фраза для протокола</div>
     <textarea id="oTxt" style="min-height:110px;font-family:inherit;font-size:14px"></textarea>
-    <div class="bar"><button class="btn" id="oCopy">Копировать</button></div>
+    <div class="bar"><button class="btn" id="oCopy">Копировать</button><button class="btn sec" id="oClr" type="button">Новая находка</button></div>
     <div class="tablewrap" style="margin-top:6px"><table>
       <tr><th>O-RADS</th><th>Риск</th><th>Тактика</th></tr>
       <tr><td>1</td><td>норма</td><td>не требуется</td></tr>
@@ -354,7 +358,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
   <div class="card">
     <h3>BI-RADS — УЗИ молочных желёз (лексикон ACR BI-RADS v2025)</h3>
     <label for="bType">Находка</label>
-    <select id="bType">
+    <select id="bType"><option value="" selected>— выберите —</option>
       <optgroup label="Норма / типично доброкачественные">
         <option value="norm">Без образований</option>
         <option value="cyst">Простая киста</option>
@@ -363,7 +367,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
         <option value="ln">Внутримаммарный лимфоузел (типичный)</option>
       </optgroup>
       <optgroup label="Образования и поражения">
-        <option value="solid" selected>Солидное образование (масса)</option>
+        <option value="solid">Солидное образование (масса)</option>
         <option value="mixed">Смешанное солидно-кистозное образование</option>
         <option value="nml">Немассовое поражение (non-mass lesion)</option>
       </optgroup>
@@ -374,26 +378,26 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
       </optgroup>
     </select>
     <div class="row2" style="margin-top:8px">
-      <div><label for="bSide">Железа</label><select id="bSide"><option value="0">правая</option><option value="1">левая</option></select></div>
+      <div><label for="bSide">Железа</label><select id="bSide"><option value="" selected>— выберите —</option><option value="0">правая</option><option value="1">левая</option></select></div>
       <div class="row2" style="margin:0"><div><label for="bClock">Часы</label><input id="bClock" inputmode="numeric" placeholder="10"></div><div><label for="bNip">От соска, мм</label><input id="bNip" inputmode="decimal" placeholder="30"></div></div>
     </div>
     <div class="sub">Размеры, мм</div>
     <div class="row"><input id="bs1" inputmode="decimal" placeholder="A"><input id="bs2" inputmode="decimal" placeholder="B"><input id="bs3" inputmode="decimal" placeholder="C"></div>
-    <div id="bMicro"><label for="bMicroT">Картина</label><select id="bMicroT"><option value="0">типичная: анэхогенные микрокисты, тонкие перегородки</option><option value="1">неуверенная: очень мелкие / глубоко расположенные</option><option value="2">нечёткий контур или дискретный солидный компонент</option></select></div>
-    <div id="bCc"><label for="bCcT">Содержимое</label><select id="bCcT"><option value="0">единичная, однородное мелкодисперсное содержимое</option><option value="1">подвижная взвесь / уровень жидкость–взвесь</option><option value="2">множественные двусторонние осложнённые кисты</option></select></div>
+    <div id="bMicro"><label for="bMicroT">Картина</label><select id="bMicroT"><option value="" selected>— выберите —</option><option value="0">типичная: анэхогенные микрокисты, тонкие перегородки</option><option value="1">неуверенная: очень мелкие / глубоко расположенные</option><option value="2">нечёткий контур или дискретный солидный компонент</option></select></div>
+    <div id="bCc"><label for="bCcT">Содержимое</label><select id="bCcT"><option value="" selected>— выберите —</option><option value="0">единичная, однородное мелкодисперсное содержимое</option><option value="1">подвижная взвесь / уровень жидкость–взвесь</option><option value="2">множественные двусторонние осложнённые кисты</option></select></div>
     <div id="bMass" class="gg">
-      <div><label for="bShape">Форма</label><select id="bShape"><option value="0">овальная</option><option value="1">дольчатая (lobulated)</option><option value="2">круглая</option><option value="3">неправильная</option></select></div>
-      <div><label for="bOr">Ориентация</label><select id="bOr"><option value="0">параллельная</option><option value="1">непараллельная (выше, чем шире)</option></select></div>
-      <div><label for="bMar">Контур</label><select id="bMar"><option value="0">чёткий (circumscribed)</option><optgroup label="Нечёткий (non-circumscribed)"><option value="1">нечёткий (indistinct)</option><option value="2">угловатый (angular)</option><option value="3">микродольчатый (microlobulated)</option><option value="4">спикулы (spiculated)</option></optgroup></select></div>
-      <div id="bEchoW"><label for="bEcho">Эхогенность</label><select id="bEcho"><option value="0">гипоэхогенная</option><option value="1">изоэхогенная</option><option value="2">гиперэхогенная</option><option value="3">гетерогенная</option></select></div>
+      <div><label for="bShape">Форма</label><select id="bShape"><option value="" selected>— выберите —</option><option value="0">овальная</option><option value="1">дольчатая (lobulated)</option><option value="2">круглая</option><option value="3">неправильная</option></select></div>
+      <div><label for="bOr">Ориентация</label><select id="bOr"><option value="" selected>— выберите —</option><option value="0">параллельная</option><option value="1">непараллельная (выше, чем шире)</option></select></div>
+      <div><label for="bMar">Контур</label><select id="bMar"><option value="" selected>— выберите —</option><option value="0">чёткий (circumscribed)</option><optgroup label="Нечёткий (non-circumscribed)"><option value="1">нечёткий (indistinct)</option><option value="2">угловатый (angular)</option><option value="3">микродольчатый (microlobulated)</option><option value="4">спикулы (spiculated)</option></optgroup></select></div>
+      <div id="bEchoW"><label for="bEcho">Эхогенность</label><select id="bEcho"><option value="" selected>— выберите —</option><option value="0">гипоэхогенная</option><option value="1">изоэхогенная</option><option value="2">гиперэхогенная</option><option value="3">гетерогенная</option></select></div>
     </div>
     <div id="bNml" class="gg">
-      <div><label for="bDist">Распределение</label><select id="bDist"><option value="0">очаговое</option><option value="1">линейное</option><option value="2">сегментарное</option><option value="3">регионарное</option></select></div>
-      <div><label for="bNEcho">Эхогенность</label><select id="bNEcho"><option value="0">гипоэхогенная</option><option value="1">гетерогенная</option><option value="2">гиперэхогенная</option></select></div>
+      <div><label for="bDist">Распределение</label><select id="bDist"><option value="" selected>— выберите —</option><option value="0">очаговое</option><option value="1">линейное</option><option value="2">сегментарное</option><option value="3">регионарное</option></select></div>
+      <div><label for="bNEcho">Эхогенность</label><select id="bNEcho"><option value="" selected>— выберите —</option><option value="0">гипоэхогенная</option><option value="1">гетерогенная</option><option value="2">гиперэхогенная</option></select></div>
     </div>
     <div id="bFeat">
       <div class="gg">
-        <div><label for="bPost">Дорсальные эффекты</label><select id="bPost"><option value="0">нет</option><option value="1">усиление</option><option value="2">акустическая тень</option></select></div>
+        <div><label for="bPost">Дорсальные эффекты</label><select id="bPost"><option value="" selected>— выберите —</option><option value="0">нет</option><option value="1">усиление</option><option value="2">акустическая тень</option></select></div>
         <div><label for="bVasc">Васкуляризация (ЦДК)</label><select id="bVasc"><option value="0">— не указана —</option><option value="1">аваскулярное</option><option value="2">внутренняя</option><option value="3">периферическая гиперваскуляризация</option></select></div>
         <div><label for="bSkin">Кожа</label><select id="bSkin"><option value="0">не изменена</option><option value="1">утолщение (&gt; 2 мм)</option><option value="2">втяжение</option></select></div>
       </div>
@@ -412,7 +416,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px 30p
     <div class="res" id="brRes" style="font-size:15px"></div>
     <div class="sub" style="margin-top:12px">Фраза для протокола</div>
     <textarea id="bTxt" style="min-height:120px;font-family:inherit;font-size:14px"></textarea>
-    <div class="bar"><button class="btn" id="bCopy">Копировать</button></div>
+    <div class="bar"><button class="btn" id="bCopy">Копировать</button><button class="btn sec" id="bClr" type="button">Новая находка</button></div>
     <div class="tablewrap"><table>
       <tr><th>BI-RADS</th><th>Риск</th><th>Тактика</th></tr>
       <tr><td>0</td><td>—</td><td>доп. визуализация или сравнение с прежними исследованиями</td></tr>
@@ -619,6 +623,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
   b.classList.add('active');$(b.dataset.tab).classList.add('active');
+  b.scrollIntoView({block:'nearest',inline:'center'});scrollTo(0,Math.min(scrollY,document.querySelector('nav').offsetTop));
 });
 
 function calcThy(){
@@ -647,10 +652,26 @@ function calcB(){
 function calcO(){const v=v3(['o1','o2','o3'],0.523),lim=+$('oStat').value;$('oRes').innerHTML=v?`Объём: <b>${f(v)} мл</b> — `+(v>lim?`<span class="warn">больше ориентира ${lim} мл</span>`:'<span class="ok">в пределах ориентира</span>'):'Введите размеры'}
 function calcE(){const v=v3(['e1','e2','e3'],0.523);$('eRes').innerHTML=v?`Объём: <b>${f(v,2)} мл (см³)</b>`:'Введите размеры'}
 
+// Пока обязательные признаки не выбраны, категории, фразы и копирования нет.
+function gate(tab,res,txt,copy,ids,nums=[]){
+  const miss=[...ids.filter(i=>$(i).value===''),...nums.filter(i=>!num(i))],used=[...ids,...nums];
+  const name=i=>{const el=$(i),l=document.querySelector(`label[for="${i}"]`)||el.previousElementSibling;return l?l.textContent.trim().replace(/\s*\(.*?\)/g,''):i};
+  document.querySelectorAll(`#${tab} .need`).forEach(x=>x.classList.remove('need'));
+  const started=miss.length<used.length;
+  if(started)miss.forEach(i=>$(i).classList.add('need'));
+  $(copy).disabled=miss.length>0;
+  if(miss.length){$(res).textContent=started?'Осталось выбрать: '+miss.map(i=>name(i).toLowerCase().replace('цдк','ЦДК')).join(', '):'Выберите признаки — категория и фраза для протокола появятся здесь.';$(txt).value=''}
+  return miss.length>0}
+function clearForm(tab,calc){
+  document.querySelectorAll(`#${tab} select`).forEach(x=>x.selectedIndex=0);
+  document.querySelectorAll(`#${tab} input`).forEach(x=>{if(x.type==='checkbox')x.checked=false;else{x.value='';rngCheck(x)}});
+  calc()}
+
 function calcT(){
   const comp=$('tComp').value, sp=comp==='sp', cy=comp==='cy';
   $('tEcho').disabled=$('tShape').disabled=$('tMargin').disabled=sp; $('tEcho').disabled=sp||cy;
   document.querySelectorAll('.tf').forEach(c=>c.disabled=sp);
+  if(gate('tirads','tRes','tTxt','tCopy',['tLobe','tComp',...(sp?[]:cy?['tShape','tMargin']:['tEcho','tShape','tMargin'])]))return;
   let p=0;
   if(!sp){
     p=(cy?0:+comp)+(cy?0:+$('tEcho').value)+ +$('tShape').value + +$('tMargin').value;
@@ -675,8 +696,8 @@ function calcT(){
   const LB=['правой доле','левой доле','перешейке'][+$('tLobe').value],SG=['','верхней трети ','средней трети ','нижней трети '][+$('tSeg').value];
   const loc=+$('tLobe').value===2?`В ${SG?SG+'перешейка':'перешейке'}`:`В ${SG}${SG?LB.replace('доле','доли'):LB}`;
   const CO={cy:'кистозного строения',sp:'губчатого (спонгиоформного) строения','1':'смешанного кистозно-солидного строения','2':'солидного строения'}[comp];
-  const EI=$('tEcho').selectedIndex,EC=['анэхогенное','гиперэхогенное','изоэхогенное','гипоэхогенное','выраженно гипоэхогенное'][EI];
-  const MI=$('tMargin').selectedIndex,MA=['с ровным контуром','с нечётким контуром','с дольчатым контуром','с неровным контуром','с признаками экстратиреоидного распространения'][MI];
+  const EI=$('tEcho').selectedIndex-1,EC=['анэхогенное','гиперэхогенное','изоэхогенное','гипоэхогенное','выраженно гипоэхогенное'][EI];
+  const MI=$('tMargin').selectedIndex-1,MA=['с ровным контуром','с нечётким контуром','с дольчатым контуром','с неровным контуром','с признаками экстратиреоидного распространения'][MI];
   const FT={macro:'макрокальцинаты',rim:'периферические («ободковые») кальцинаты',punct:'точечные эхогенные фокусы',comet:'крупные артефакты «хвост кометы»'};
   const foc=[...document.querySelectorAll('.tf:checked')].map(c=>FT[c.dataset.t]);
   const szs=dims.length?`размерами ${dims.map(x=>fm(x)).join(' × ')} мм`:sz?`максимальный размер ${fm(sz)} мм`:'размерами ___ мм';
@@ -696,6 +717,7 @@ function calcT(){
   const pts=`${p} ${plu(p,'балл','балла','баллов')}`;
   if(document.activeElement!==$('tTxt'))$('tTxt').value=`${d}\nЗаключение: узловое образование ${loc.replace(/^В /,'').replace('доле','доли').replace('перешейке','перешейка')} щитовидной железы — ACR TI-RADS ${trn} (${tr.slice(6)}, ${pts}). Рекомендовано: ${rec}.`;
 }
+$('tClr').onclick=()=>clearForm('tirads',calcT);
 $('tCopy').onclick=async()=>{const t=$('tTxt');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}
  const b=$('tCopy');b.textContent='Скопировано ✓';setTimeout(()=>b.textContent='Копировать',1500)};
 
@@ -1709,8 +1731,10 @@ function orads(t,meno,sz,cs,wall,pp,cont,sh){
  }}
 const OSHOW={size:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],cs:[12,14,15],wall:[12],pp:[13],cont:[15],sh:[15]};
 function calcOR(){
- const t=+$('oType').value,meno=+$('oMeno').value===1,sz=num('oSize'),cs=+$('oCS').value,wall=+$('oWall').value,pp=+$('oPP').value,cont=+$('oCont').value,sh=+$('oSh').value;
+ const t=$('oType').value===''?-1:+$('oType').value,meno=+$('oMeno').value===1,sz=num('oSize'),cs=+$('oCS').value,wall=+$('oWall').value,pp=+$('oPP').value,cont=+$('oCont').value,sh=+$('oSh').value;
  Object.entries(OSHOW).forEach(([k,a])=>$('oF_'+k).style.display=a.includes(t)?'':'none');
+ const F={cs:'oCS',wall:'oWall',pp:'oPP',cont:'oCont',sh:'oSh'};
+ if(gate('orads','oRes2','oTxt','oCopy',['oMeno',...(t===16?[]:['oSide']),'oType',...Object.keys(F).filter(k=>OSHOW[k].includes(t)).map(k=>F[k])],[1,2,3,4,5,6,12].includes(t)?['oSize']:[]))return;
  const {c,r}=orads(t,meno,sz,cs,wall,pp,cont,sh);
  const cls=c<=2?'ok':c===3?'warn':'bad';
  $('oRes2').innerHTML=`<span class="${cls}" style="font-size:17px">O-RADS US ${c}</span> — ${ORISK[c]}<br>Тактика: ${r}.`;
@@ -1728,6 +1752,7 @@ function calcOR(){
 }
 $('orads').addEventListener('input',e=>{if(e.target.id!=='oTxt'&&e.target.id!=='iotaTxt')calcOR()});
 $('orads').addEventListener('change',e=>{if(e.target.id!=='oTxt'&&e.target.id!=='iotaTxt'&&!e.target.classList.contains('iota'))calcOR()});
+$('oClr').onclick=()=>clearForm('orads',()=>{calcOR();calcIOTA()});
 $('oCopy').onclick=async()=>{const t=$('oTxt');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}
  const b=$('oCopy');b.textContent='Скопировано ✓';setTimeout(()=>b.textContent='Копировать',1500)};
 
@@ -1774,6 +1799,8 @@ function calcBR(){
  const t=$('bType').value,mass=t==='solid'||t==='mixed',les=mass||t==='nml',inc=t==='inc_img'||t==='inc_prior';
  const show=(id,on)=>$(id).style.display=on?'':'none';
  show('bMass',mass);show('bEchoW',t==='solid');show('bNml',t==='nml');show('bFeat',les);show('bStableW',t==='solid');show('bMicro',t==='micro');show('bCc',t==='ccyst');
+ show('bFinW',les);
+ if(gate('birads','brRes','bTxt','bCopy',['bType',...(t===''||t==='norm'?[]:['bSide']),...(mass?['bShape','bOr','bMar']:[]),...(t==='solid'?['bEcho']:[]),...(t==='nml'?['bDist','bNEcho']:[]),...(les?['bPost']:[]),...(t==='micro'?['bMicroT']:[]),...(t==='ccyst'?['bCcT']:[])]))return;
  const mv=+$('bMicroT').value,cv=+$('bCcT').value;
  let cat,why=[];
  if(t==='norm')cat='1';
@@ -1826,6 +1853,7 @@ function calcBR(){
 }
 $('birads').addEventListener('input',e=>{if(e.target.id!=='bTxt')calcBR()});
 $('birads').addEventListener('change',e=>{if(e.target.id!=='bTxt')calcBR()});
+$('bClr').onclick=()=>clearForm('birads',calcBR);
 $('bCopy').onclick=async()=>{const t=$('bTxt');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}
  const b=$('bCopy');b.textContent='Скопировано ✓';setTimeout(()=>b.textContent='Копировать',1500)};
 calcBR();
