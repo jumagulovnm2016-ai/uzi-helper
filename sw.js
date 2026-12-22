@@ -1,7 +1,8 @@
 // Помощник врача УЗИ — офлайн-режим.
 // Страница: сначала сеть (чтобы обновления приходили сразу), при отсутствии сети — из кэша.
 // Иконки и манифест: из кэша.
-const CACHE = 'uzi-helper-v23';
+// Кэши на *.github.io общие для всех приложений автора: удаляем только свои, с префиксом uzi-helper-.
+const CACHE = 'uzi-helper-v24';
 const ASSETS = [
   './',
   './index.html',
@@ -19,7 +20,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('uzi-helper-') && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
